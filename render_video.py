@@ -14,12 +14,12 @@ chat_id = os.environ.get('CHAT_ID')
 telegram_token = os.environ.get('TELEGRAM_BOT_TOKEN')
 
 # 👇 USA Channel Name Updated for New Channel 👇
-channel_name = "Digital Mind®" 
+channel_name = "The Money Machine" 
 
 print(f"DEBUG: Processing {len(scenes_data)} scenes async...")
 
-# --- SMART DYNAMIC FALLBACK KEYWORDS (Updated for Tech/Dystopia Niche) ---
-fallback_env = os.environ.get('FALLBACK_KEYWORDS', 'scrolling phone in dark, abstract digital data, glowing screen reflection, server room lights, cyber security, typing in dark')
+# --- SMART DYNAMIC FALLBACK KEYWORDS (Updated for Finance/Wealth Niche) ---
+fallback_env = os.environ.get('FALLBACK_KEYWORDS', 'counting money in dark, skyscraper at night, corporate boardroom, stock market graph, abstract gold, luxury vault')
 FALLBACK_KEYWORDS = [kw.strip() for kw in fallback_env.split(',')]
 
 TEMP_DIR = "/dev/shm" if os.path.exists("/dev/shm") else os.getcwd()
@@ -56,7 +56,7 @@ async def get_audio_duration(file_path):
         return 5.0 
 
 async def process_scene(session, i, scene):
-    keyword = scene.get('keyword', 'abstract digital data')
+    keyword = scene.get('keyword', 'abstract gold')
     text_line = scene.get('text', '').strip()
     if not text_line: return None
     
@@ -211,7 +211,7 @@ async def main_pipeline():
         tag_name = f"vid-{run_id}"
         
         # 👇 Repo name updated as per screenshots 👇
-        repo_name = os.environ.get('GITHUB_REPOSITORY', "DigitalMind2030-byte/Digital-Mind-Long") 
+        repo_name = os.environ.get('GITHUB_REPOSITORY', "TheMoneyMachine2031-bit/The-Money-Machine-Long") 
         
         try:
             cmd = ['gh', 'release', 'create', tag_name, final_video, '--repo', repo_name, '--notes', 'Automated Video Render']
